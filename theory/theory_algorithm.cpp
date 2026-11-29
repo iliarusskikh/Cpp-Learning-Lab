@@ -14,18 +14,18 @@ int main() {
     std::vector<int> vecs = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     std::sort(vecs.begin(), vecs.end(), [](int a, int b) { return std::abs(a) < std::abs(b); });
     std::transform(vecs.begin(), vecs.end(), vecs.begin(), [](int n) { return n * n; });
-
+    
     //std::merge
     std::vector<int> a = {1, 3, 5, 7};
     std::vector<int> b = {2, 4, 6};
     std::vector<int> result;
     std::merge(a.begin(), a.end(), b.begin(), b.end(), std::back_inserter(result));
-
+    
     //std::unique
     std::vector<int> v = {1, 2, 2, 3, 3, 1, 4, 4};
     std::sort(v.begin(), v.end());
     v.erase(std::unique(v.begin(), v.end()), v.end());
-
+    
     for (int n : result) {
         std::cout << n << ' ';
     }
@@ -56,7 +56,7 @@ int main() {
     // std::mismatch
     std::vector<int> w2 = {1, 2, 3, 3, 7, 8, 9 , 4, 5, 6, 7, 8, 9, 10};
     std::vector<int> w3 = {1, 2, 4, 3, 7, 8, 9 , 4, 5, 6, 7, 8, 9, 10};
-
+    
     auto res3 = std::mismatch(w2.begin(),w2.end(), w3.begin()); //return a first mismatched element it
     if(*res3.first == *res3.second){
         //no mismatch found
@@ -68,7 +68,7 @@ int main() {
     bool res4 = std::equal(w2.begin(),w2.end(), w3.begin());
     //example for strings
     bool res5 = std::equal(w2.begin(),w2.end(), w3.begin(), w3.end(), [](char i, char j){return toupper(i)==toupper(j)});
-
+    
     
     //std::lexicographical_compare - returns true if one range is lexi.. less than another
     std::string s1 = "apple";
@@ -86,7 +86,7 @@ int main() {
     //std::count, count_if
     res5 = std::count(w4.begin(), w4.end(),4); //counts 4
     res5 = std::count_if(w4.begin(), w4.end(),[](int elem){return elem>=4}); //counts >4
-
+    
     
     //std::copy copy_if ; copy_n(copies only n elements
     std::vector<int> from_vec(10);
@@ -105,10 +105,10 @@ int main() {
     ints.reserve(100);
     std::fill(ints.begin(), ints.end(), 100); //same values set
     std::fill_n(ints.begin(), 3, 22); // fills first 3 values with 22
-
+    
     
     //std::generate and generate_n
-
+    
     int f(){
         static int i=0;
         return i++;
@@ -116,12 +116,12 @@ int main() {
     std::vector<int> ints2(10);//need to explicitly reserve
     std::generate(ints2.begin(),ints2.end(),f);
     std::generate(ints2.begin(),ints2.end(),[n=0]()mutable {return n++;});// mutable to set N as writable, captured by copy
-
+    
     
     //std::reverse reverse_copy
     std::reverse(begin(ints2),end(ints2));
     std::reverse_copy(begin(ints2),end(ints2),begin(ints));
-
+    
     
     //std::remove remove_if remove_copy
     using DataType = std::vector<int>;
@@ -157,9 +157,24 @@ int main() {
     std::shuffle(shuf.begin(), shuf.end(), gen);
     
     
-    //std::unique and unique_copy
+    //std::unique
     std::vector<int> un{1, 2, 3, ,3,4, 5, 6, 11, 21, 123, 4, 5, 6, 8};
-
+    auto last = std::unique(un.begin(), un.end());
+    std::erase(last, un.end());
+    
+    
+    //std::transform
+    std::vector<int> ou;
+    std::transform(un.begin(), un.end(), std::back_inserter(ou), [](int x){ return x * x;} );
+    
+    
+    //std::partition, std::is_partitioned
+    
+    
+    
+    
+    
+    
     
     
     return 0;
