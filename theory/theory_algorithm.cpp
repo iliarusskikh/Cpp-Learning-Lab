@@ -169,11 +169,25 @@ int main() {
     
     
     //std::partition, std::is_partitioned
+    std::vector<int> vv{1,3,5,7};
+    std::vector<int> vb{1,7,4,3}; //false
+    auto predicate = [](int i){return i<4;};
+    
+    //use this to check before applying partition
+    auto vv_test = std::is_partitioned(vv.begin(), vv.end(), predicate); //true
+    auto vb_test = std::is_partitioned(vv.begin(), vv.end(), predicate); //false
+    
+    //swapping elements to satisfy the condition
+    auto it6 = std::partition(vb.begin(), vb.end(), predicate);
     
     
-    
-    
-    
+    //std::partition_point partition_copy
+    std::vector<int> vn{1,7,4,3}; //false
+    //return the first point that does not satisfy the condition
+    auto point = std::partition_point(vn.begin(), vn.end(), predicate);
+    std::vector<int> left;
+    std::vector<int> right;
+    std::partition_copy(vn.begin(), vn.end(), left, right, predicate);
     
     
     
