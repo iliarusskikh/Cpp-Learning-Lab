@@ -40,6 +40,15 @@ int main() {
 
     auto combined = std::tuple_cat(t3,t4); //result (111, wrew, false, 341, weerwerq, true)
     
+    std::tuple<char, int, float> geek = std::make_tuple('a', 10, 15.5f);
+    std::cout << std::get<0>(geek) << ' ' << std::get<1>(geek) << ' ' << std::get<2>(geek)
+              << '\n';
+
+    std::get<0>(geek) = 'b';
+    std::get<2>(geek) = 20.5f;
+    std::cout << std::get<0>(geek) << ' ' << std::get<1>(geek) << ' ' << std::get<2>(geek)
+              << '\n';
+    
     return 0;
 }
 
