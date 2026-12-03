@@ -190,6 +190,13 @@ int main() {
     std::partition_copy(vn.begin(), vn.end(), left, right, predicate);
     
     
+    //std::sort - sorts a range into ascending order; stable_sort -sorts a range of elements while preserbing order between equal elements
+    std::vector<int> c{1,2,7,4,2,-2,5};
+    std::sort(c.begin(), c.end(), std::greater<int>());
+    //stable_sort to be used with unorder_maps etc
+    
+    
+    
     
     return 0;
 }
