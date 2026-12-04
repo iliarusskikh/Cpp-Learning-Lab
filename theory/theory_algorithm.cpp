@@ -196,6 +196,11 @@ int main() {
     //stable_sort to be used with unorder_maps etc
     
     
+    //std::is_sorted, is_sorted_until
+    static_assert(std::is_sorted(c.begin(), c.end(), "is sorted!");
+    auto it9 = std::is_sorted_until(c.begin(), c.end());
+    
+    
     
     
     return 0;
