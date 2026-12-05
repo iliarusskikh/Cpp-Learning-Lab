@@ -201,6 +201,34 @@ int main() {
     auto it9 = std::is_sorted_until(c.begin(), c.end());
     
     
+    //nth_element - partially sorts the given range making sure that it is partitioned by the given element (pivoting around nth element
+    //and partial_sort()(median filter use case)
+    std::vector<int> nth{1,2,7,145,765,1,455,4,2,-2,5};
+    auto med = nth.begin() + nth.size() / 2;
+    std::nth_element(nth.begin(), med, nth.end());
+    
+    std::vector<int> scores{1, 2, 7, 145, 765, 1, 455, 4, 2, -2, 5};
+    // We only care about the top 3 highest scores.
+    // std::greater<int>() sorts from largest to smallest.
+    auto top3_end = scores.begin() + 3;
+    std::partial_sort(scores.begin(), top3_end, scores.end(), std::greater<int>());
+
+    std::cout << "Top 3 scores: ";
+    for (auto it = scores.begin(); it != top3_end; ++it) {
+        std::cout << *it << " ";
+    }
+    //765 455 145
+    
+    
+    //std::inplace_merge, std::merge
+    
+
+
+                  
+                  
+
+                  
+                  
     
     
     return 0;
