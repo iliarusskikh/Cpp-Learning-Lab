@@ -212,8 +212,11 @@ int main() {
     std::merge(v1.begin(), v1.end(), v2.begin(), v2.end(), std::back_inserter(ress));
 
     
-    //lower_bound, upper_bound, binary_search
-    
+    //lower_bound = iter to first element not less than the given value, upper_bound - iter to first element greater than the given value, binary_search
+    std::vector<int> exam {6,2,5,6,2,5,3,3,1,7,4};
+    std::sort(exam.begin(), exam.end());
+    auto found = std::binary_search(exam.begin(), exam.end(),7);
+    auto lower = std::lower_bound(exam.begin(), exam.end(), 3);
     
     
     
