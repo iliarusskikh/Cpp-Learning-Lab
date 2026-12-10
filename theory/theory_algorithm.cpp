@@ -219,6 +219,12 @@ int main() {
     auto lower = std::lower_bound(exam.begin(), exam.end(), 3);
     
     
+    //ON SORTED RANGES
+    //std::includes
+    std::vector<int> vvv{1,3,5,7,9};
+    std::vector<int> vvv2{5,7};
+    auto resss = std::includes(vvv.begin(), vvv.end(), vvv2.begin(). vvv2.end());
+    
     
     return 0;
 }
