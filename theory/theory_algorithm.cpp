@@ -221,10 +221,21 @@ int main() {
     
     //ON SORTED RANGES
     //std::includes
-    std::vector<int> vvv{1,3,5,7,9};
-    std::vector<int> vvv2{5,7};
+    std::vector<int> vvv{1,3,5,7,9}; //has to be sorted
+    std::vector<int> vvv2{5,7}; //has to be sorted
     auto resss = std::includes(vvv.begin(), vvv.end(), vvv2.begin(). vvv2.end());
     
+    
+    //std::set_union, set_intersection; v1:55, v2:5 ->5 
+    //std::set_intersection: Keeps only elements present in both sorted ranges.
+    std::vector<int> union_outt, merge_out,inter_out;
+    std::set_union(vvv.begin(),vvv.end(),vvv2.begin(),vvv2.end(),std::back_inserter(outt));
+    
+    std::set_intersection(vvv.begin(),vvv.end(),vvv2.begin(),vvv2.end(),std::back_inserter(inter_out));
+    //std::merge: Combines two sorted ranges without deduplicating overlapping elements: v1:55, v2:5 -> 555
+    
+    
+    //std::set_difference, set_symmetric_difference
     
     return 0;
 }
