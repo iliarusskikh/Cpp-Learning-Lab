@@ -235,7 +235,17 @@ int main() {
     //std::merge: Combines two sorted ranges without deduplicating overlapping elements: v1:55, v2:5 -> 555
     
     
-    //std::set_difference, set_symmetric_difference
+    //std::set_difference, set_symmetric_difference VEC1 - VEC2
+    std::vector<int> vvv3{1,3,5,7,9}; //has to be sorted
+    std::vector<int> vvv4{10,11}; //has to be sorted
+    std::vector<int> diff, symdiff;
+    std::set_difference(vvv3.begin(),vvv3.end(),vvv4.begin(),vvv4.end(),std::back_inserter(diff));//1,3,5,7,9
+    std::set_symmetric_difference(vvv3.begin(),vvv3.end(),vvv4.begin(),vvv4.end(),std::back_inserter(diff));//1,3,5,7,9,10,11 union-like
+    
+    
+    //std::make_heap, pop_heap, sort_heap 
+    
+    
     
     return 0;
 }
