@@ -244,7 +244,17 @@ int main() {
     
     
     //std::make_heap, pop_heap, sort_heap 
+    std::vector<int> hp{4,12,1,3,5,7,9};
+    std::make_heap(hp.begin(), hp.end());
+    while(!hp.empty()){
+        auto elem = hp.front();
+        std::pop_heap(hp.begin(), hp.end()); //removes element and adds to the end;
+        hp.pop_back(); //actual removal
+    }
+    std::sort_heap(hp.begin(), hp.end());
+
     
+    //std::min, max
     
     
     return 0;
