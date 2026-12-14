@@ -255,6 +255,17 @@ int main() {
 
     
     //std::min, max
+    std::cout << std::max({6,2,2,77,2,556,32}) << '\n';
+    //using custom comparator
+    std::string s1 = "apple";
+    std::string s2 = "banana";
+    auto longest = std::max(s1, s2, [](const std::string& x, const std::string& y) {
+        return x.size() < y.size();
+    });
+    
+    
+    //std::min_element, max_element
+    
     
     
     return 0;
