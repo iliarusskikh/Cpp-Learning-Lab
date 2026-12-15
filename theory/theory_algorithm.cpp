@@ -265,8 +265,11 @@ int main() {
     
     
     //std::min_element, max_element
+    std::vector<int> q{1,2,5,6,7,8,-2,12};
+    auto minimum = std::min_element(q.begin(), q.end()); //returns iterator *minimum
     
     
+    //std::minmax, minmax element
     
     return 0;
 }
