@@ -270,6 +270,15 @@ int main() {
     
     
     //std::minmax, minmax element
+    std::pair<int,int> s1 = std::minmax(7,3);
+    std::pair<int,int> s2 = std::minmax(3,7);
+    std::pair<int,int> s3 = std::minmax({3,7,13,5,66,323,53,12,4,6,9}); //initialiser list
+
+    std::cout << s1.first << '\n'; //first element always min
+    std::cout << s2.first << '\n'; // second element always max
+    std::cout << s1.second << '\n';
+    std::cout << s1.second << '\n';
+    auto qqq = std::minmax_element(q.begin(), q.end());
     
     return 0;
 }
