@@ -280,5 +280,11 @@ int main() {
     std::cout << s1.second << '\n';
     auto qqq = std::minmax_element(q.begin(), q.end());
     
+    
+    //std::clamp
+    int vaal = 256;
+    std::cout << std::clamp(vaal, 0 ,255) <<'\n'; // applies vaal to this range -> outputs 255; vaal is not modified
+    
+    
     return 0;
 }
