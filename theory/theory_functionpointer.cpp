@@ -2,8 +2,6 @@
 #include <vector>
 #include <functional>  // for std::function (optional but recommended)
 
-using namespace std;
-
 /*
 
 // Normal pointer to a function
@@ -189,6 +187,15 @@ int multiply(int a, int b) {
      std::cout << "Result = " << result << "\n";
  }
 
+int getNum() { return 5; }
+
+int add(int a, int b) { return a + b; }
+
+bool compare(int a, int b) { return a < b; }
+
+void custSort(bool (*myfunc)(int, int)) { std::cout << myfunc(1, 2) << '\n'; }
+
+
  int main()
  {
      int a = 10, b = 4;
@@ -213,6 +220,16 @@ int multiply(int a, int b) {
      std::function<int(int,int)> fuu;
      fuu = subtract;
      fuu(5,3);
+     
+     
+     int (*funcPtr)() = getNum;
+     std::cout << funcPtr() << '\n';
+
+     int (*func)(int, int) = add;
+     std::cout << func(2, 4) << '\n';
+
+     bool (*thisfun)(int, int) = compare;
+     custSort(thisfun);
      
      return 0;
  }
