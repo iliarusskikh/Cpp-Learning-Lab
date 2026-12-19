@@ -6,6 +6,15 @@
 #include <iostream>
 using namespace std;
 
+template <typename T>
+requires std::integral<T> // if does not match - compiler error - constraints are not satisfied
+T somefunc(T a, T b){
+    return a + b;
+}
+//alternatively
+auto somefunc2(std::integral auto a, std::integral auto b){
+    return a + b;
+}
 
 template<typename T>
 concept SupportsLessThan = requires (T x) {x < x; } //concepts
