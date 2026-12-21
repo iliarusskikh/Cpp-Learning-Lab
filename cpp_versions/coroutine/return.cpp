@@ -46,7 +46,7 @@ main2()
 
 int main() {
     main2();
-    return EXIT_SUCCESS;
+    return 0;
 }
 
 
