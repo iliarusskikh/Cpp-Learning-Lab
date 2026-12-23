@@ -59,5 +59,5 @@ main3()
 
 int main() {
     main3();
-    return EXIT_SUCCESS;
+    return 0;
 }
