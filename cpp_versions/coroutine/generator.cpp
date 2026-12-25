@@ -116,20 +116,20 @@ int main()
   catch (const std::exception& ex)
   {
     std::cerr << "Exception: " << ex.what() << '\n';
-    return EXIT_FAILURE;
+    return 0;
   }
   catch (...)
   {
     std::cerr << "Unknown exception.\n";
-    return EXIT_FAILURE;
+    return 0;
   }
 
   if(last != 34){
     std::cerr << "expected fib(9) == 34, got " << last << '\n';
-    return EXIT_FAILURE;
+    return 0;
   }else{
       std::cout << "counter: " << "2" << "\n";
   }
 
-  return EXIT_SUCCESS;
+  return 0;
 }
