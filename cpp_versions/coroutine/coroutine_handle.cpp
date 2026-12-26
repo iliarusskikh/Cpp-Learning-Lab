@@ -124,5 +124,5 @@ int main()
         std::cout << i << ' ';
     std::cout << '\n';
     std::cout << "counter: " << "2" << "\n";
-    return EXIT_SUCCESS;
+    return 0;
 }
